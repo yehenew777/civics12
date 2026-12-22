@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moral Education Quiz: Chapters 1 and 2</title>
+<style>
+canvas{position:fixed;inset:0;z-index:-1}
+html{background:#050a1e}
+body{margin:0;min-height:100vh;padding:16px;box-sizing:border-box;color:#e8f4ff;font:17px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:auto}
+h1{color:#4de2ff;text-align:center;text-shadow:0 0 18px #4de2ff}
+form{background:#0d1d40d9;border:1px solid #4de2ff66;border-radius:14px;padding:18px;box-shadow:0 0 40px #7b4dff55}
+label{display:block;padding:10px;margin:8px 0;border:1px solid #27508a;border-radius:8px;cursor:pointer}
+input[type=text],select,button{font:inherit;padding:10px;margin:4px 0}
+button{background:#4de2ff;color:#07122b;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+.ok{background:#14633f}.no{background:#7a2435}
+footer{text-align:center;font:italic 1.4rem Georgia,serif;color:#ffd166;padding:24px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main>
+<h1>Moral Education Quiz</h1>
+<form id="start">
+<input type="text" id="name" placeholder="Your name" required>
+<select id="ch"><option value="0">All 100 questions</option><option value="1">Chapter 1 (50)</option><option value="2">Chapter 2 (50)</option></select>
+<button>Start quiz</button>
+<p>Your name and score are saved for the quiz owner.</p>
+</form>
+<form id="quiz" hidden></form>
+<footer id="credit" hidden>✦ Crafted by Yehenew ✦</footer>
+</main>
+<script>
+// Format: question|correct answer|wrong|wrong|wrong
+const E1=`Civics studies citizens' rights, duties and the state.
+Minimal civic education is content-led and exam-based.
+It needs discussion, debate and participation.
+Aggarwal (1982) made this link.
+South Africa calls it Right Education.
+Singapore stresses both citizenship and character.
+It is also called moral philosophy.
+Ethical problems are general and theoretical.
+Morality is conformity to a standard of conduct.
+Laws can be unethical or immoral.
+Governments can fine or imprison lawbreakers.
+Religious, nature, individual and social.
+They concern a person's relationship with God.
+It rests on one's own conscience.
+It concerns relations with other human beings.
+With no other people, only these remain.
+Only humans are held morally responsible.
+Freely chosen acts can be judged.
+Motive is the intention behind an act.
+Means are how an end is reached.
+"He meant well" softens our judgment.
+All three parts must be good.
+They act, choose and decide consciously.
+Egoism judges by one's own interest.
+Everyone gains when all behave well.
+Long-standing traditions deserve respect.
+DuBois gives this definition.
+The 3 C's are compliance, consensus and consequences.
+Compliance means following explicit rules.
+Consensus is majority acceptance.
+It maximizes benefit and minimizes harm.
+Social norms differ and change over time.
+Compliance depends on clear rules.
+They see ethical decisions as deliberate reasoning.
+You notice, intend, judge, then act.
+Haidt: intuition comes first, reasons later.
+Intention is the motivation to do right.
+Aristotle defined this principle of justice.
+Favoritism is unjustified benefit.
+Discrimination is unjustified burden.
+Rawls gave this definition.
+It is a good shared by everyone.
+Kant stressed the individual's right to choose.
+Free choice gives people dignity.
+Every right is subject to restrictions.
+Their 1963 study named the three.
+Parochial citizens have little political orientation.
+Subjects know outputs but rarely take part.
+Participants see themselves as active actors.
+It adds relationship and interdependence.`,E2=`It evaluates which standards we should follow.
+Applied ethics tackles specific moral problems.
+General normative ethics seeks basic principles.
+Teleology is about ends and results.
+It depends on God's will, not results.
+It focuses on character more than rules.
+Virtue is a disposition to act well.
+He aimed to awaken the city.
+Whoever truly knows the good will do it.
+The parts are reason, spirit and appetite.
+Reason has wisdom, spirit has courage.
+Temperance governs desire.
+Justice means each part does its proper work.
+An acorn fulfils its potential as an oak.
+Virtue is the golden mean.
+Teleology judges by outcomes.
+"Hedone" means pleasure.
+Altruism seeks others' pleasure.
+It describes how people are.
+It says how people ought to act.
+Aristippus of Cyrene founded it.
+"Eat, drink and be merry."
+Prudence works through moderation.
+Freedom from bodily and mental pain.
+We will not exist to suffer after death, if no afterlife.
+The actor's own benefit is left out.
+He saw it as the weak masking resentment.
+She feared state-enforced self-sacrifice.
+It makes utility the basis of morality and law.
+They govern what we ought to do and shall do.
+Quality is Mill's concern.
+Fecundity means producing more pleasure.
+Propinquity means nearness.
+Purity means free from pain.
+Bentham counted quantity only.
+Higher faculties matter more to Mill.
+Only they can compare the two.
+Rule utilitarians judge the rule instead.
+The act may maximize happiness yet be unjust.
+Other talents can serve evil ends.
+Persons must always also be ends.
+Acting from duty has true moral worth.
+It asks which comes first: rightness or command.
+Ross listed seven sources of them.
+Reparation repairs past wrongs.
+Fidelity covers explicit and implicit promises.
+It forbids harming or saddening others.
+Culture makes principles valid.
+Objectivism keeps validity but allows exceptions.
+Unlike autobiographical naturalism, they cannot be verified.`;
+const C1=`Civics is part of which discipline?|Political Science|Philosophy|Sociology|Law
+Which is a feature of minimal civic education?|Examination-based assessment|Learning beyond school|Debate-based teaching|Active participation
+Maximal civic education depends highly on|interactive teaching|whole-class lecturing|content coverage|written examinations
+Who linked civic education to useful ideas, habits and attitudes?|Aggarwal|DuBois|Haidt|Rest
+Which country uses the term "Right Education"?|South Africa|Singapore|Germany|Ethiopia
+"Citizenship and Character Education" is used in|Singapore|United States|South Africa|Germany
+Ethics is a branch of|philosophy|political science|psychology|theology
+Which is an ethical rather than a specific moral problem?|What makes any act right?|Is lying ever right?|Is stealing always wrong?|Should I return this wallet?
+The degree to which an action conforms to a standard is|morality|ethics|law|civics
+Which is NOT a stated reason why ethics differs from law?|Laws are always ethical|Some illegal acts are not unethical|Some unethical acts are legal|Their enforcement differs
+What distinguishes the enforcement of law?|Government coercive power|Personal conscience|Social intuition|Religious faith
+How many aspects of morality are listed?|Four|Three|Five|Seven
+The first three of the Ten Commandments illustrate|religious morality|social morality|individual morality|natural morality
+A "higher morality" found within oneself belongs to|individual morality|religious morality|social morality|morality and nature
+Which aspect cuts across all the others?|Social morality|Religious morality|Individual morality|Morality and nature
+A person alone on a desert island can act morally toward|himself and nature|society and law|nobody at all|other people only
+Who can be held morally responsible?|Human beings only|All living things|Humans and predators|Any conscious animal
+Moral judgments deal particularly with|voluntary actions|involuntary actions|instinctive actions|reflex actions
+The motive of an action refers to|why it is done|how it is done|what results from it|where it is done
+An agency or method used to attain an end is the|means|motive|consequence|situation
+A well-meant act causes unforeseen harm. We usually|disapprove less severely|approve without limits|condemn it as intentional|ignore the consequences
+Society judges conduct right when it has|good motive, best means, good results|good results by any means|good motive regardless of results|legal means and majority approval
+Moral agents are beings who|make conscious choices|act from instinct|obey without deciding|only hold rights
+Which theory rests solely on self-interest?|Ethical egoism|Altruism|Utilitarianism|Intuitionism
+"No one steals or lies, so each member benefits" argues from|enlightened self-interest|tradition and law|divine command|the rights approach
+Respect for past human effort supports the argument from|tradition and law|common human needs|self-interest|consensus
+Ethical decisions upholding standards and respecting stakeholders is defined citing|DuBois (2008)|Haidt (2001)|Rest (1989)|Kohlberg (1971)
+Which is NOT one of the 3 C's?|Conscience|Compliance|Consensus|Consequences
+Following organizational policy reflects|compliance|consensus|consequences|intuition
+"Most members regard it as ethical" reflects|consensus|compliance|consequences|fairness
+The consequences principle is essentially|utilitarian|deontological|virtue-based|intuitionist
+"Dynamic norms" is a difficulty mainly for|consensus|compliance|consequences|awareness
+Absent or contradictory rules limit|compliance|consensus|consequences|intention
+Which scholars represent the Reasonist approach?|Kohlberg and Rest|Haidt and Ross|Almond and Verba|Rawls and Kant
+The correct order of the four Reasonist steps is|awareness, intention, judgment, behavior|awareness, judgment, behavior, intention|intention, awareness, judgment, behavior|judgment, awareness, intention, behavior
+For intuitionists, conscious reasoning mainly|justifies a decision already made|comes before any feeling|replaces emotional response|prevents cultural influence
+Being motivated to choose ethically is ethical|intention|awareness|judgment|behavior
+"Equals should be treated equally" is rooted in|Aristotle|Plato|Kant|Mill
+Giving benefits to some without justification is|favoritism|discrimination|due process|equity
+Imposing unjustified burdens on some is|discrimination|favoritism|compliance|coercion
+Who defined the common good as conditions equally to everyone's advantage?|John Rawls|Cicero|Immanuel Kant|John Stuart Mill
+An unpolluted environment is an example under which approach?|Common good|Rights|Reasonist|Self-interest
+The Rights Approach is rooted mainly in|Kant|Aristotle|Bentham|Haidt
+According to the rights approach, human dignity rests on|the ability to choose freely|usefulness to society|obedience to law|the capacity for pleasure
+Which is NOT one of Sastry's points on rights and duties?|Rights may be used without limit|One's right implies another's duty|Rights should promote social good|The State has duties to citizens
+Who described parochial, subject and participant cultures?|Almond and Verba|Kohlberg and Rest|Plato and Cicero|Sastry and Aggarwal
+Low orientation toward the political system marks a culture that is|parochial|subject|participant|intercultural
+High awareness of policy outputs but little active participation marks a culture that is|subject|parochial|participant|inclusive
+Which culture best fits democracy?|Participant|Subject|Parochial|Traditional
+Inter-culturalism goes beyond recognizing diversity by stressing|dialogue and reciprocity|separation of cultures|a single dominant culture|silent tolerance`;
+const C2=`Normative ethics is also called|evaluative ethics|descriptive ethics|meta-ethics|analytic ethics
+Which question belongs to applied normative ethics?|Is euthanasia justified?|What does "right" mean?|How do people actually behave?|Can moral words be defined?
+The search for basic principles valid for everyone is|general normative ethics|descriptive ethics|applied ethics|meta-ethics
+Teleological theories judge actions by|non-moral consequences|duty alone|divine will|character alone
+Which is a non-consequentialist theory?|Divine command|Egoism|Altruism|Utilitarianism
+The central question of virtue ethics is|What kind of person should I be?|What rule must I obey?|What result will follow?|What does the majority want?
+A "good habit" of doing what is right is a|virtue|duty|maxim|utility
+Who called himself a gadfly to the city?|Socrates|Plato|Aristotle|Epicurus
+For Socrates, evil actions result from|ignorance|free rebellion|excess pleasure|bad laws
+Which is NOT part of Plato's tripartite soul?|Conscience|Reason|Spirit|Appetite
+The virtue of the spirited part of the soul is|courage|wisdom|temperance|prudence
+The virtue of the appetitive part is|temperance|courage|wisdom|generosity
+For Plato, harmony among the parts of the soul is|justice|utility|pleasure|autonomy
+Aristotle's acorn and oak example illustrates|actualizing potential|the pleasure principle|universal law|cultural relativity
+Courage is the mean between|rashness and cowardice|indulgence and repression|pride and shame|greed and waste
+"The ends justify the means" is linked to|teleology|deontology|virtue ethics|non-naturalism
+Hedonism holds that the highest good is|pleasure|duty|knowledge|good will
+Which hedonism serves others at the expense of self?|Altruism|Egoistic hedonism|Epicureanism|Social hedonism
+"Everyone by nature pursues their own interest" is|psychological egoism|ethical egoism|altruism|subjectivism
+"Everyone ought to pursue their own interest" is|ethical egoism|psychological egoism|utilitarianism|emotivism
+Who founded Cyrenaicism?|Aristippus|Epicurus|Bentham|Aquinas
+Cyrenaics favored pleasures that were|bodily and immediate|mental and lasting|shared by the majority|free of all desire
+Epicurus saw the greatest good as|prudence|wealth|immediate pleasure|sacrifice
+Epicureans emphasized negative pleasure, meaning|absence of pain|harmful enjoyment|refusal of all joy|pleasure in others' pain
+Epicurus argued that fear of death is|irrational|useful|a duty|the root of virtue
+Under altruism, an action is right if it favors|everyone except the actor|the actor only|everyone including the actor|the ruling majority
+Who called altruistic morality an invention of the weak?|Nietzsche|Mill|Kant|Ross
+Who warned that enforced altruism could lead to collectivism?|Ayn Rand|Nietzsche|Bentham|Epicurus
+Which work of 1780 did Bentham write?|Principles of Morals and Legislation|Nicomachean Ethics|Summa contra Gentiles|Protagoras
+Bentham's two "sovereign masters" are|pain and pleasure|reason and will|God and state|duty and right
+Which is NOT in the Hedonic Calculus?|Quality|Intensity|Propinquity|Fecundity
+A pleasure's ability to produce further pleasure is|fecundity|purity|propinquity|extent
+How near at hand a pleasure is describes|propinquity|certainty|duration|extent
+Freedom of a pleasure from pain is|purity|fecundity|intensity|certainty
+Who held that push-pin can equal poetry in value?|Bentham|Mill|Aristotle|Aquinas
+Mill would rather be Socrates dissatisfied than|a fool satisfied|a king in pain|a saint ignored|a slave set free
+For Mill, who decides which pleasure is higher?|Those who experienced both|The government|The largest majority|Religious leaders
+Which theory judges each individual action by its results?|Act utilitarianism|Rule utilitarianism|Divine command|Kantian ethics
+Punishing an innocent for public safety is a classic objection to|act utilitarianism|rule utilitarianism|virtue ethics|intuitionism
+For Kant, the only thing good without qualification is|a good will|happiness|intelligence|courage
+Kant holds people must never be treated|merely as a means|as ends|as rational agents|with equal dignity
+Which motive does Kant contrast with self-interest and inclination?|Duty|Pleasure|Utility|Custom
+"Is it right because God commands it?" challenges|divine command theory|emotivism|egoism|utilitarianism
+Who proposed prima facie duties?|W. D. Ross|G. E. Moore|Aquinas|J. S. Mill
+Repaying harm you caused is a duty of|reparation|gratitude|fidelity|beneficence
+Keeping an implicit promise is a duty of|fidelity|justice|reparation|self-improvement
+Not harming others is a duty of|non-maleficence|beneficence|gratitude|justice
+"All moral principles are valid by cultural acceptance" is|conventionalism|subjectivism|absolutism|objectivism
+Unlike absolutism, objectivism allows that principles|can be overridden|depend on approval|are merely feelings|differ for each person
+Emotivists hold that ethical statements are|subjective and unverifiable|subjective and verifiable|objective and verifiable|divinely revealed`;
+const $=id=>document.getElementById(id),mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+// Paste your Google Apps Script web app link between the quotes
+const DB_URL='https://script.google.com/macros/s/AKfycbyQF2SEGwONx-XHULJPKuTBBcPqpsNU0iuyTFy6Jdtc9moZjZGtCuxbfj4O32NXVfzD/exec';
+function save(){
+  if(!DB_URL)return;
+  fetch(DB_URL,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({name:user,score:score,total:list.length})}).catch(()=>{});
+}
+let list,user,i,score;
+function show(){
+  const q=list[i].q;
+  $('quiz').innerHTML=`<p>Question ${i+1} of ${list.length} | Score: <span id="sc">${score}</span></p><h2>${q[0]}</h2>`+mix([1,2,3,4]).map(n=>`<label><input type="radio" name="a" value="${n}"> ${q[n]}</label>`).join('')+'<p id="why" role="status"></p><button type="button" id="next" hidden></button>';
+  $('quiz').onchange=()=>{
+    const picked=$('quiz').querySelector(':checked');
+    const right=picked.value=='1';
+    if(right)$('sc').textContent=++score;
+    $('quiz').querySelectorAll('input').forEach(r=>{
+      r.disabled=true;
+      if(r.value=='1')r.parentNode.className='ok';
+      else if(r.checked)r.parentNode.className='no';
+    });
+    $('why').textContent=(right?'Correct! ':`Not quite. The answer is "${q[1]}". `)+list[i].e;
+    const last=i==list.length-1;
+    if(last)save();
+    $('next').textContent=last?'See my result':'Next question';
+    $('next').hidden=false;
+    $('credit').hidden=!last;
+    $('next').onclick=()=>{
+      if(!last){i++;show();return;}
+      $('quiz').innerHTML=`<h2>${user.replace(/</g,'&lt;')}, you scored ${score} out of ${list.length} (${Math.round(score/list.length*100)}%)</h2><button type="button" onclick="location.reload()">Try again</button>`;
+    };
+  };
+}
+$('start').onsubmit=e=>{
+  e.preventDefault();
+  user=$('name').value.trim()||'Student';
+  const c=$('ch').value;
+  const make=(q,e)=>{const x=e.split('\n');return q.split('\n').map((l,k)=>({q:l.split('|'),e:x[k]}))};
+  const a=make(C1,E1),b=make(C2,E2);
+  list=mix(c=='1'?a:c=='2'?b:a.concat(b));
+  i=0;score=0;show();
+  $('quiz').hidden=false;$('start').hidden=true;
+};
+$('quiz').onsubmit=e=>e.preventDefault();
+// animated star network
+const cv=$('bg'),x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,P;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(110,W/9|0)},()=>({x:Math.random()*W,y:Math.random()*H,u:Math.random()-.5,v:Math.random()-.5}));}
+function draw(){
+  const g=x.createRadialGradient(W/2,0,0,W/2,0,H*1.2);
+  g.addColorStop(0,'#2a1466');g.addColorStop(.5,'#0b1640');g.addColorStop(1,'#03060f');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  P.forEach((p,k)=>{
+    p.x=(p.x+p.u*.6+W)%W;p.y=(p.y+p.v*.6+H)%H;
+    x.fillStyle='#8ff0ff';x.fillRect(p.x,p.y,2.5,2.5);
+    P.slice(k+1).forEach(o=>{
+      const d=Math.hypot(p.x-o.x,p.y-o.y);
+      if(d<120){x.strokeStyle=`rgba(120,160,255,${1-d/120})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(o.x,o.y);x.stroke();}
+    });
+  });
+  if(!still)requestAnimationFrame(draw);
+}
+onresize=()=>{size();if(still)draw();};
+size();draw();
+</script>
+</body>
+</html>
